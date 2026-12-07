@@ -142,3 +142,5 @@ footer { padding-top: 24px; padding-bottom: 48px; border-top: 1px solid var(--ha
   .masthead, main, footer { padding-left: 16px; padding-right: 16px; }
   h1 { font-size: 1.625rem; }
 }
+
+.ticks text { fill: var(--ink); font-family: var(--mono); }

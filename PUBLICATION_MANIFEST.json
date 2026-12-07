@@ -87,7 +87,7 @@
   "website/design-entry.json": "e3f8a62cda5eafc4da3c0c32ba8481a1e4311276ca2cb57634bb414ed37f7492",
   "website/dist/404.html": "ce15fc7f532d42b5346bc5e339ec437e555af7d3af5b7f0e9a11f860ed5a2d2b",
   "website/dist/assets/main-CBo7-sge.js": "3b4d6783c04231767cb7a34056854018667e91a55615f1a0b0e38f4c415c51ef",
-  "website/dist/assets/main-Ccloq7pl.css": "e42fd62100eb97ec93dfeb304a93eb42e58c508ec3834dbe7b30511f3c4008dc",
+  "website/dist/assets/main-Ccloq7pl.css": "067919acf02f15c5072ce0f1f6bc044b6097e722f7b90c280b42d8cdc731ea5d",
   "website/dist/data.json": "53d20b696a407fcc99ee35ef050311a08522ed028bfd53babc9ba4318d0b3648",
   "website/dist/index.html": "86be60c019b35d6846859526947469a230994269e9c2b307d5088eb61510c653",
   "website/index.html": "1cbb5ea9065c203800ce86ea8cf72a81a235e33e3d053f22389914845fe45f3d",
@@ -102,7 +102,7 @@
   "website/src/main.ts": "003e63b237cd7b76451124916fab26ff712565c686ee43e52262544e1fc5e464",
   "website/src/playback.ts": "dcfbc32a59b8dc78b98b16b579c79cd3131e1e980ee022b8f95a3d493793a668",
   "website/src/prefs.ts": "50a7ba10126459f816222592af5b66a5800936d518efab1dce4e3d069861b03a",
-  "website/src/site.css": "5689a84427dde815e1195a9d3f58387f4629c310299d6c233805a423c4605d6c",
+  "website/src/site.css": "dfe24e6c1d8f7e1221f67419063de43f443c9b77ede60da3d4a8a2e545f4f47c",
   "website/tools/check_export.py": "5e52cfcb951921beee4978afb45f246700d91d4695c21a945a547b6539ed63ac",
   "website/tsconfig.json": "24d472718df07f65d8cbebe7ea2462276ec309992bf73570b922a7dbab8576d9",
   "website/vite.config.ts": "407b68b9750ce3756c8faa6354f09863f1df544f55a2cf5a1815e2e16163bbbb"
