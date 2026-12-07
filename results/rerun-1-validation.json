@@ -1,0 +1,100 @@
+{
+ "validator": "validate/validate_evaluation.py",
+ "inputs": {
+  "results/rerun-1/evaluation.json": "367d2ba2b61f222141db01f8a7cb3afb55ec6f4e93d9f14c655e89f1ce4e6cad",
+  "results/rerun-1/evaluation-summary.json": "d7b1c9f31e00431f45510592c819a82edc81efe1d4a31479a990390e75ba4f03"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "header matches protocol",
+   "ok": true,
+   "detail": "a=2.0 d=2000 seeds=[1000, 1019]"
+  },
+  {
+   "name": "cell count 200",
+   "ok": true,
+   "detail": "200 of 200"
+  },
+  {
+   "name": "cohort split: only evaluation seeds 1000 to 1019, each (r, n, seed) once",
+   "ok": true,
+   "detail": "200 distinct keys; dev seeds present: 0"
+  },
+  {
+   "name": "cell order is r, n, seed as run",
+   "ok": true,
+   "detail": "order matches runner loop"
+  },
+  {
+   "name": "constant a and d per cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tuned levels lie on the 91-point grid",
+   "ok": true,
+   "detail": "0 of 200 off grid"
+  },
+  {
+   "name": "edge flags agree with grid index",
+   "ok": true,
+   "detail": "0 of 200 disagree"
+  },
+  {
+   "name": "identity 0 <= bias <= risk for both estimators",
+   "ok": true,
+   "detail": "0 of 200 violate"
+  },
+  {
+   "name": "input sha256 equals hash recorded in summary",
+   "ok": true,
+   "detail": "recorded 367d2ba2b61f, actual 367d2ba2b61f"
+  },
+  {
+   "name": "every reported summary value recomputed within 1e-9",
+   "ok": true,
+   "detail": "all per_r and paired_difference fields match"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two cells",
+   "rejected": true
+  },
+  {
+   "name": "score change: ridge_risk x 1.05 in one cell",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one cell relabelled to dev seed 3",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one cell dropped",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one r = 0.5 cell relabelled r = 2",
+   "rejected": true
+  },
+  {
+   "name": "label flip: ridge and GD risks swapped in one cell",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.12410021194756478,
+  "ci95": [
+   0.11482517004318904,
+   0.13337525385194052
+  ],
+  "positive_seeds": [
+   20,
+   20
+  ],
+  "outcome": "A",
+  "mechanism_pass": true,
+  "grid_edge_cells_total": 0
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "validator": "validate/validate_evaluation.py",
+ "inputs": {
+  "results/evaluation.json": "8938fc3fd49c859d8d0d1de274e0d833c9c4ac2aac835902d7624278032bb7f7",
+  "results/evaluation-summary.json": "1c6c2f0ad3e4e359baeb46e3ffeb8a5ee512d14ed9eec4b0c59d4c015548644b"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "header matches protocol",
+   "ok": true,
+   "detail": "a=2.0 d=2000 seeds=[1000, 1019]"
+  },
+  {
+   "name": "cell count 200",
+   "ok": true,
+   "detail": "200 of 200"
+  },
+  {
+   "name": "cohort split: only evaluation seeds 1000 to 1019, each (r, n, seed) once",
+   "ok": true,
+   "detail": "200 distinct keys; dev seeds present: 0"
+  },
+  {
+   "name": "cell order is r, n, seed as run",
+   "ok": true,
+   "detail": "order matches runner loop"
+  },
+  {
+   "name": "constant a and d per cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tuned levels lie on the 91-point grid",
+   "ok": true,
+   "detail": "0 of 200 off grid"
+  },
+  {
+   "name": "edge flags agree with grid index",
+   "ok": true,
+   "detail": "0 of 200 disagree"
+  },
+  {
+   "name": "identity 0 <= bias <= risk for both estimators",
+   "ok": true,
+   "detail": "0 of 200 violate"
+  },
+  {
+   "name": "input sha256 equals hash recorded in summary",
+   "ok": true,
+   "detail": "recorded 8938fc3fd49c, actual 8938fc3fd49c"
+  },
+  {
+   "name": "every reported summary value recomputed within 1e-9",
+   "ok": true,
+   "detail": "all per_r and paired_difference fields match"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two cells",
+   "rejected": true
+  },
+  {
+   "name": "score change: ridge_risk x 1.05 in one cell",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one cell relabelled to dev seed 3",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one cell dropped",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one r = 0.5 cell relabelled r = 2",
+   "rejected": true
+  },
+  {
+   "name": "label flip: ridge and GD risks swapped in one cell",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.12410021194756478,
+  "ci95": [
+   0.11482517004318904,
+   0.13337525385194052
+  ],
+  "positive_seeds": [
+   20,
+   20
+  ],
+  "outcome": "A",
+  "mechanism_pass": true,
+  "grid_edge_cells_total": 0
+ }
+}

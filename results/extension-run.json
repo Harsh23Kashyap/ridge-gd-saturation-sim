@@ -1,0 +1,14 @@
+{
+ "ran": true,
+ "command": "sh scripts/run_evaluation.sh",
+ "started": "2026-12-02T03:24:03+0530",
+ "finished": "2026-12-02T03:26:09+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/evaluation.json",
+  "results/evaluation.json.progress.jsonl",
+  "results/evaluation-summary.json",
+  "results/receipts/evaluation.json.gz"
+ ],
+ "receipts": 1
+}

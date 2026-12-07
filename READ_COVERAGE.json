@@ -1,0 +1,57 @@
+{
+ "paper": {
+  "title": "Risk Comparisons in Linear Regression: Implicit Regularization Dominates Explicit Regularization",
+  "version": "arXiv v2 (2026-06-09)",
+  "url": "https://arxiv.org/abs/2509.17251v2",
+  "pdf_sha256": "9e00440ff93b7ce6819f2ffb7759a4aedfa25d3bb23f50b6b7b5c179c882dceb",
+  "source_sha256": "a8f2123ceb18f36bf286c3a1b8fdc5dc560f03052313768db894e28fc0de3e5c"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction (with Tables 1 and 2)",
+  "2 Preliminaries (2.1 ridge bounds, 2.2 SGD bounds, 2.3 SGD versus ridge)",
+  "3 GD dominates ridge regression",
+  "5 Exact rates under capacity and source conditions (with Figure 1)",
+  "6 Additional related works",
+  "7 Concluding remarks (limitations and open problems)"
+ ],
+ "sections_skimmed": [
+  "4 GD versus SGD (theorem statements only)",
+  "Appendices A to F (proofs; section headings only)",
+  "References"
+ ],
+ "pages_total": 55,
+ "pages_read": 15,
+ "pages_skimmed": 40,
+ "pages_read_list": "1-9, 13-18",
+ "pages_skimmed_list": "10-12, 19-55",
+ "figures_total": 1,
+ "figures_inspected": [
+  "Figure 1 (page 13, rendered as an image): left table of rates for ridge, SGD, GD and minimax over three ranges of r; right plot of the exponent of 1/n against r for fixed a",
+  "Table 1 (page 2): instance-wise comparisons",
+  "Table 2 (page 2): minimax-optimal regime of each algorithm"
+ ],
+ "code": {
+  "repo": "none released (theory paper)",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "Section 4 proofs and Appendices A to F",
+   "reason": "express depth; the reproduced result is the Section 5 rate table, whose statements were read in full; proofs not needed to simulate the estimators"
+  },
+  {
+   "path": "figures/power-law-r.pdf",
+   "reason": "read as part of the rendered page 13 instead of separately"
+  }
+ ],
+ "open_questions": [
+  "The paper gives no constants; what finite n and dimension show the predicted slope gaps (for example GD 8/9 against ridge 4/5 at a = 2, r = 2) above seed noise?",
+  "The SGD and ridge lower bounds are worst case over the class (there exists mu); which explicit instance with lambda_i = i^-a and w* on the boundary of the source condition realises them in simulation?",
+  "Corollary 5.3 SGD rates carry log factors from the step-decay schedule; how much do they bend the measured slope at n up to 2048?",
+  "Proof details of Corollaries 5.2 to 5.4 (Appendix F) were not read; the hard instances there may be needed to set w*."
+ ]
+}

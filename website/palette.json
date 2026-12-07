@@ -1,0 +1,26 @@
+{
+ "pairs": [
+  {"name": "light ink on paper", "fg": "#26221a", "bg": "#fbfaf4", "kind": "text"},
+  {"name": "light ink on sheet", "fg": "#26221a", "bg": "#f2eedf", "kind": "text"},
+  {"name": "light pencil on paper", "fg": "#5d5645", "bg": "#fbfaf4", "kind": "text"},
+  {"name": "light pencil on sheet", "fg": "#5d5645", "bg": "#f2eedf", "kind": "text"},
+  {"name": "light accent on paper", "fg": "#983cb8", "bg": "#fbfaf4", "kind": "text"},
+  {"name": "light accent on sheet", "fg": "#983cb8", "bg": "#f2eedf", "kind": "text"},
+  {"name": "light ridge on sheet", "fg": "#8c3a1e", "bg": "#f2eedf", "kind": "text"},
+  {"name": "light ridge on paper", "fg": "#8c3a1e", "bg": "#fbfaf4", "kind": "text"},
+  {"name": "light button text", "fg": "#fbfaf4", "bg": "#983cb8", "kind": "text"},
+  {"name": "light chart mark", "fg": "#983cb8", "bg": "#fbfaf4", "kind": "ui"},
+  {"name": "light rule line", "fg": "#5d5645", "bg": "#fbfaf4", "kind": "ui"},
+  {"name": "dark ink on paper", "fg": "#ece6d3", "bg": "#1b1913", "kind": "text"},
+  {"name": "dark ink on sheet", "fg": "#ece6d3", "bg": "#25221a", "kind": "text"},
+  {"name": "dark pencil on paper", "fg": "#b8af98", "bg": "#1b1913", "kind": "text"},
+  {"name": "dark pencil on sheet", "fg": "#b8af98", "bg": "#25221a", "kind": "text"},
+  {"name": "dark accent on paper", "fg": "#c99be0", "bg": "#1b1913", "kind": "text"},
+  {"name": "dark accent on sheet", "fg": "#c99be0", "bg": "#25221a", "kind": "text"},
+  {"name": "dark ridge on sheet", "fg": "#e48a63", "bg": "#25221a", "kind": "text"},
+  {"name": "dark ridge on paper", "fg": "#e48a63", "bg": "#1b1913", "kind": "text"},
+  {"name": "dark button text", "fg": "#1b1913", "bg": "#c99be0", "kind": "text"},
+  {"name": "dark chart mark", "fg": "#c99be0", "bg": "#1b1913", "kind": "ui"},
+  {"name": "dark rule line", "fg": "#b8af98", "bg": "#1b1913", "kind": "ui"}
+ ]
+}

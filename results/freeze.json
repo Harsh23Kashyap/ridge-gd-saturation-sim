@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T03:23:16+0530",
+ "files": {
+  "PROTOCOL.md": "8e2d711de7577dd073402821ecd216fa2ea4cb042f8393da822d0a82b0c139f9",
+  "environment/pyproject.toml": "5ac88f93943e1e91bb4a6ce24ff1b180af6e388942cff13d7713a925c7ff32df",
+  "environment/uv.lock": "ba779993c43a8f932dcbbefc21150f593180b6472ebc5eedd4110abff7744efe",
+  "scripts/analyze.py": "2783948666edfe4fec5997520a6ab4fa28c5f430acd1f2ca67da59e874bac8a1",
+  "scripts/receipt.py": "ddde2ec21c009df09b7b1b8072122ab8c1ebe87be9087177a1db45db29ba679a",
+  "scripts/run_evaluation.sh": "347fa8d1165dadc8ff8538741b77cb66681a84c3bc644362398a392da1b8843b",
+  "scripts/run_grid.py": "27154dc7aa68f92a11f7aee8ceb841d054796d8643a822b850dca3c2333d2ddb",
+  "src/sim.py": "f1b9846c9e061beea328e620794acb99f93454a7feb70869de7dfcd10d749e8f",
+  "tests/test_runners.py": "45508ee5d7f95c3a670f9de74a2997bd72576d5d8772e265bb6d33c1d185a8e2",
+  "tests/test_sim.py": "0c169fed9cec1bd3e42be8115140c4e748a758874965e70a138f055a87a14542"
+ }
+}

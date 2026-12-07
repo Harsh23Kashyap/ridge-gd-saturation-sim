@@ -1,0 +1,7 @@
+# Structural numbers: the CC BY 4.0 license version, confidence level, the paper threshold r > 1, arXiv identifier, conference year, HTTP status on the 404 page
+95
+1
+2509
+2026
+404
+4.0

@@ -1,0 +1,47 @@
+{
+ "label": "clean rerun",
+ "environment": "existing locked venv environment/.venv (uv.lock: numpy 2.3.5, Python 3.13.14), not rebuilt; PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, python -B; no result caches used (the runner reads no cached outputs)",
+ "deviation_from_protocol": "PROTOCOL.md asks for a fresh uv sync --frozen environment; this stage reused the existing environment built from the same lock file, by instruction (no new environment build)",
+ "commands": [
+  "cd toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3 -m prt heavy -- environment/.venv/bin/python -B scripts/receipt.py results/receipts/rerun-1.json.gz -- environment/.venv/bin/python -B scripts/run_grid.py --sealed --rs 0.5,2 --ns 128,256,512,1024,2048 --seeds 1000:1019 --out results/rerun-1/evaluation.json",
+  "environment/.venv/bin/python -B scripts/analyze.py results/rerun-1/evaluation.json results/rerun-1/evaluation-summary.json --sealed",
+  "environment/.venv/bin/python -B validate/validate_evaluation.py results/rerun-1/evaluation.json results/rerun-1/evaluation-summary.json results/rerun-1-validation.json"
+ ],
+ "scope": "every method (ridge, gradient flow) and the control (r = 0.5) over all 200 cells: seeds 1000 to 1019, n in {128, 256, 512, 1024, 2048}, r in {0.5, 2}",
+ "outputs": {
+  "results/rerun-1/evaluation.json": "367d2ba2b61f222141db01f8a7cb3afb55ec6f4e93d9f14c655e89f1ce4e6cad",
+  "receipt": "results/receipts/rerun-1.json.gz",
+  "validation": "results/rerun-1-validation.json"
+ },
+ "compared": [
+  "cells[*].(r, n, seed) order",
+  "cells[*].ridge_risk",
+  "cells[*].gd_risk",
+  "cells[*].ridge_bias",
+  "cells[*].gd_bias",
+  "cells[*] tuned grid index of ridge_reg and 1/gd_tau",
+  "cells[*].ridge_edge",
+  "cells[*].gd_edge",
+  "summary.paired_difference.mean"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "progress timings t"
+ ],
+ "tolerances": {
+  "cell risks": "relative 1e-9",
+  "tuned grid index": "exact",
+  "primary endpoint": "absolute 1e-9"
+ },
+ "observed": {
+  "cells_compared": 200,
+  "max_relative_difference": 0.0,
+  "grid_index_mismatches": 0,
+  "primary_endpoint_original": 0.12410021194756475,
+  "primary_endpoint_rerun": 0.12410021194756475,
+  "rerun_seconds": 107.96
+ },
+ "matched": true,
+ "differences": [],
+ "notes": "A first launch attempt exited 2 before running Python (a shell alias on env rejected the arguments); no output or receipt was written, and its log was overwritten by the successful run's log at results/rerun-1.log."
+}

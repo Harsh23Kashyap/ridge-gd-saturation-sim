@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["ridge-gd-bench"],
+  "steps": [
+    {"name": "choose seed 1005", "actions": [{"click": "[data-seed='1005']"}], "expect": [{"text": ["#case-title", "Seed 1005"]}, {"count": ["#evidence-body tr", 5]}]},
+    {"name": "switch to r = 0.5", "actions": [{"click": "#set-05"}], "expect": [{"text": ["#evidence-caption", "r = 0.5"]}, {"text": ["#case-slope", "r = 0.5"]}]},
+    {"name": "compare with seed 1010", "actions": [{"select": ["#compare", "1010"]}], "expect": [{"text": ["#compare-out", "Seed 1010 D"]}]},
+    {"name": "step through n", "actions": [{"click": "#play"}, {"wait": 4000}], "expect": [{"text": ["#playstate", "done"]}, {"count": ["#evidence-body tr.lit", 1]}]},
+    {"name": "open the claim list", "actions": [{"click": "details:nth-of-type(4) summary"}], "expect": [{"count": ["#claim-list li", 10]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

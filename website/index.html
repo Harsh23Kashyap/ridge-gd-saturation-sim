@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Ridge against gradient descent as the sample grows</title>
+  <meta name="description" content="An independent finite-sample check of a rate theorem comparing ridge regression with early-stopped gradient descent on a power-law problem.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="masthead-name">Ridge against gradient descent</p>
+    <nav aria-label="Sections">
+      <a href="#paper">The paper</a>
+      <a href="#study">Our study</a>
+      <a href="#bench">Seed bench</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error-box" hidden>
+      <p>The saved results could not be loaded. The page reads data.json next to this file; it may be missing, damaged or blocked by the network.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="title">
+        <div class="lead-text">
+          <h1 id="title">Does ridge fall further behind gradient descent as the sample grows?</h1>
+          <p class="question">On one power-law regression problem, we asked whether tuned ridge loses ground to tuned early-stopped gradient descent as n grows when the target is smooth (r = 2), and keeps pace when it is rough (r = 0.5).</p>
+          <h2 class="small-head">What the paper showed, as rates in infinite dimension</h2>
+          <p>Wu, Bartlett, Kakade, Lee and Yu prove that gradient descent stopped at the right time is never much worse than ridge at any penalty. For r above 1 ridge saturates: at a = 2 and r = 2 its risk falls like n to the power 0.800, while gradient descent reaches 0.889. At r = 0.5 the two share one rate.</p>
+          <h2 class="small-head">What we measured at a = 2, d = 2000, n from 128 to 2048</h2>
+          <p data-claim="C1"></p>
+          <p data-claim="C2"></p>
+          <h2 class="small-head">The control at r = 0.5</h2>
+          <p data-claim="C4"></p>
+          <p><a class="action" href="#bench">Inspect one seed in the bench</a></p>
+        </div>
+        <aside class="saved card" aria-labelledby="saved-title">
+          <h2 id="saved-title" class="small-head">Saved example: <span id="saved-seed"></span></h2>
+          <div id="saved-ticks" class="ticks"></div>
+          <dl class="pair-list" id="saved-values"></dl>
+          <p class="note">Each stroke is that seed's slope of log(ridge risk / GD risk) on log n. A flat stroke means the two estimators keep pace.</p>
+        </aside>
+      </section>
+
+      <div class="halves">
+        <section id="paper" class="half" aria-labelledby="paper-title">
+          <h2 id="paper-title">The paper: arXiv 2509.17251v2, proofs about rates</h2>
+          <h3>What it set out to do</h3>
+          <p>Compare explicit regularization (ridge, a penalty on the weights) with implicit regularization (gradient descent from zero, stopped early) in linear regression, for every problem rather than on average, and find where each one loses.</p>
+          <h3>Its method in plain terms</h3>
+          <p>The paper has no experiments. It bounds the excess risk of both estimators in a Hilbert space with subgaussian covariates, then works out the rates on a power-law class: the i-th covariance eigenvalue falls like i to the power minus a, and r measures how smooth the true weights are along that spectrum. Large r means the signal sits in the top directions, which is where ridge's penalty stops helping.</p>
+          <h3>What we reproduced at a = 2, d = 2000</h3>
+          <p data-claim="C7"></p>
+          <p data-claim="C5"></p>
+          <p>How close: the furthest fitted exponent from its rate is ridge at r = 2 (0.774 against 0.800); the other three sit nearer. These are finite-n slopes over five sample sizes, not the limits the paper states.</p>
+        </section>
+
+        <section id="study" class="half" aria-labelledby="study-title">
+          <h2 id="study-title">Our study: ratio slope at r = 2 minus r = 0.5, over 20 seeds</h2>
+          <h3>Result at r = 2 against the r = 0.5 control</h3>
+          <p data-claim="C1"></p>
+          <p data-claim="C3"></p>
+          <h3>Tuning slopes at r = 2 and at r = 0.5</h3>
+          <p data-claim="C6"></p>
+          <h3>Checks on the 200 cells</h3>
+          <p data-claim="C8"></p>
+          <p data-claim="C9"></p>
+        </section>
+      </div>
+
+      <section id="chart-section" aria-labelledby="chart-title">
+        <h2 id="chart-title">Paired difference D per seed, r = 2 minus r = 0.5</h2>
+        <figure class="card chart-card">
+          <div id="chart" class="chart"></div>
+          <figcaption id="chart-caption"></figcaption>
+        </figure>
+      </section>
+
+      <section id="bench" aria-labelledby="bench-title">
+        <h2 id="bench-title">Seed bench: one seed's tuned cells at a = 2, d = 2000</h2>
+        <p class="note">Pick a seed, pick the setting, read its five tuned cells, compare it with a second seed and save the sheet. Values come from results/evaluation.json through a checked projection.</p>
+        <div class="bench">
+          <fieldset class="seed-list">
+            <legend>Seed</legend>
+            <div id="seed-options" class="seed-grid"></div>
+          </fieldset>
+          <div class="bench-main card">
+            <h3 id="case-title"></h3>
+            <div id="case-ticks" class="ticks"></div>
+            <fieldset class="setting">
+              <legend>Setting</legend>
+              <label class="radio"><input type="radio" name="setting" id="set-2" value="2.0" checked> r = 2 (ridge saturates)</label>
+              <label class="radio"><input type="radio" name="setting" id="set-05" value="0.5"> r = 0.5 (equal rates)</label>
+            </fieldset>
+            <div class="scroll-region" role="region" aria-labelledby="evidence-caption" tabindex="0">
+              <table id="evidence">
+                <caption id="evidence-caption"></caption>
+                <thead><tr><th scope="col">n</th><th scope="col">Ridge risk</th><th scope="col">GD risk</th><th scope="col">Ridge / GD</th><th scope="col">Ridge penalty</th><th scope="col">GD stop time</th></tr></thead>
+                <tbody id="evidence-body"></tbody>
+              </table>
+            </div>
+            <p id="case-slope" class="figure-line"></p>
+            <div class="controls">
+              <button id="play" type="button">Step through n</button>
+              <button id="pause" type="button">Pause</button>
+              <span id="playstate" class="note" aria-live="polite">paused</span>
+            </div>
+            <div class="compare">
+              <label for="compare">Compare with seed</label>
+              <select id="compare"></select>
+              <dl id="compare-out" class="pair-list"></dl>
+            </div>
+            <div class="controls">
+              <button id="export" type="button" class="primary">Save this seed sheet (JSON)</button>
+              <span id="export-status" class="note" aria-live="polite"></span>
+            </div>
+            <p class="note">Check a saved sheet with <code>python3 tools/check_export.py sheet.json</code> from the website folder.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-label="Details">
+        <details>
+          <summary>What was reproduced, what was extended, what the bench does</summary>
+          <p>Reproduced: the paper's predicted risk exponents and the ordering of the two estimators, measured as fitted slopes on one finite instance (labels: actual local execution).</p>
+          <p>Extended and measured: the growth of the tuned ridge to GD risk ratio with n, at r = 2 against r = 0.5, which the paper states only as a rate gap. Outcome A under the sealed protocol.</p>
+          <p>The bench: shows each seed's tuned cells and slopes from the saved run, compares two seeds and saves a sheet with the package version, the data hash and the claim ids that a bundled checker verifies. It runs nothing new.</p>
+        </details>
+        <details>
+          <summary>Methods</summary>
+          <p>Gaussian covariates with eigenvalues i to the power minus a, a = 2, d = 2000, unit label noise. Ridge and gradient flow (the small-step limit of gradient descent from zero) are each tuned by an oracle over one log-spaced grid. Risk is the exact expectation over label noise given the design. Each seed draws one design per n and reuses it at both values of r, so the comparison is paired. D is the mean over seeds of the difference of the two ratio slopes, with a 95% t interval.</p>
+        </details>
+        <details>
+          <summary>Limits and what was not tested</summary>
+          <p data-claim="C10"></p>
+          <p>The measured D differs from the paper's 0.089 by 0.035. That is a difference in setup (finite n up to 2048, d = 2000, one instance) and not a test of the theorem, which is a statement about rates.</p>
+        </details>
+        <details>
+          <summary>Evidence: every claim with its label</summary>
+          <ol id="claim-list" class="claim-list"></ol>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Wu, Bartlett, Kakade, Lee, Yu, Risk Comparisons in Linear Regression: Implicit Regularization Dominates Explicit Regularization, arXiv 2509.17251v2 (COLT 2026), <a href="https://arxiv.org/abs/2509.17251v2">arxiv.org/abs/2509.17251v2</a>, arXiv non-exclusive distribution license. No code from the authors exists or was used; the simulation was written for this study.</p>
+          <p>Design audit list: Unslop by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Risk Comparisons in Linear Regression: Implicit Regularization Dominates Explicit Regularization (arXiv 2509.17251v2); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
